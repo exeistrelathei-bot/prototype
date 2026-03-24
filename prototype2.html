@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ProactiveGov - Η εφαρμογή που σε βρίσκει</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Βασικά θέματα */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Θέμα υψηλής αντίθεσης */
+        body.high-contrast {
+            background: #000000;
+            color: #ffff00;
+        }
+        
+        body.high-contrast .phone-mockup {
+            background: #000000;
+            border: 2px solid #ffff00;
+        }
+        
+        body.high-contrast .benefit-item,
+        body.high-contrast .notification-card,
+        body.high-contrast .system-message,
+        body.high-contrast .chat-message {
+            background: #111111;
+            color: #ffff00;
+            border-color: #ffff00;
+        }
+
+        /* Μεγάλη γραμματοσειρά */
+        body.large-text {
+            font-size: 18px;
+        }
+
+        body.large-text .benefit-detail,
+        body.large-text .notification-desc,
+        body.large-text .chat-message,
+        body.large-text .system-message {
+            font-size: 16px;
+        }
+
+        body.large-text .btn {
+            font-size: 16px;
+            padding: 12px 20px;
+        }
+
+        /* Προσομοίωση κινητού */
+        .phone-mockup {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Status bar */
+        .status-bar {
+            background: #ffffff;
+            padding: 12px 20px 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Header εφαρμογής */
+        .app-header {
+            background: #0f3b2c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .app-header p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Περιεχόμενο */
+        .content {
+            padding: 20px;
+            min-height: 520px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        /* Κάρτες */
+        .notification-card {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .notification-card.urgent {
+            background: #fff7ed;
+            border-left-color: #f97316;
+        }
+
+        .notification-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .notification-desc {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .estimated-time {
+            font-size: 12px;
+            color: #10b981;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #1e293b;
+        }
+
+        .badge-green {
+            background: #10b981;
+            color: white;
+        }
+
+        .benefits-list {
+            margin-top: 16px;
+        }
+
+        .benefit-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .benefit-item:hover {
+            border-color: #10b981;
+            box-shadow: 0 2px 8px rgba(16,185,129,0.1);
+        }
+
+        .benefit-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #0f3b2c;
+            margin-bottom: 6px;
+        }
+
+        .benefit-detail {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            background: #0f3b2c;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #1e5a45;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #0f3b2c;
+            border: 1px solid #0f3b2c;
+        }
+
+        .btn-outline:hover {
+            background: #f0fdf4;
+        }
+
+        .btn-microphone {
+            background: #4f46e5;
+            margin-top: 8px;
+        }
+
+        .btn-microphone:hover {
+            background: #6366f1;
+        }
+
+        .btn-microphone.listening {
+            background: #ef4444;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Tracking steps */
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            font-size: 11px;
+            color: #94a3b8;
+            position: relative;
+        }
+
+        .step.active {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .step .step-icon {
+            width: 32px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px;
+            font-size: 14px;
+        }
+
+        .step.active .step-icon {
+            background: #10b981;
+            color: white;
+        }
+
+        /* System messages */
+        .system-message {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        /* Chatbot */
+        .chat-container {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 16px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 16px;
+            max-width: 85%;
+        }
+
+        .chat-user {
+            background: #0f3b2c;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .chat-bot {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 14px;
+        }
+
+        /* Χάρτης */
+        .map-container {
+            height: 200px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            margin: 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            display: flex;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: #0f3b2c;
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+        }
+
+        /* Notification banner */
+        .notification-banner {
+            background: #0f3b2c;
+            color: white;
+            padding: 12px 16px;
+            margin: 0 0 16px 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-banner {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 320px;
+            margin: 20px;
+            padding: 24px;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .text-muted {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Opt-in section */
+        .optin-section {
+            background: #e6f7ff;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .optin-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .accessibility-bar {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .accessibility-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-mockup">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋 100%</span>
+        </div>
+
+        <div class="app-header">
+            <h1>ProactiveGov</h1>
+            <p>Το κράτος σε βρίσκει πριν χρειαστεί να το ψάξεις</p>
+        </div>
+
+        <div id="appContent" class="content">
+            <!-- Περιεχόμενο δυναμικό -->
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" data-page="home">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Αρχική</div>
+            </div>
+            <div class="nav-item" data-page="benefits">
+                <div class="nav-icon">📋</div>
+                <div class="nav-label">Δικαιώματα</div>
+            </div>
+            <div class="nav-item" data-page="tracking">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Παρακολούθηση</div>
+            </div>
+            <div class="nav-item" data-page="support">
+                <div class="nav-icon">🗺️</div>
+                <div class="nav-label">Υποστήριξη</div>
+            </div>
+            <div class="nav-item" data-page="profile">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Προφίλ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal επιτυχίας -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Η αίτηση υποβλήθηκε!</h3>
+            <p class="text-muted">Η αίτησή σας καταχωρήθηκε. Θα ενημερωθείτε για την πορεία της μέσω SMS και push notification.</p>
+            <p class="text-muted" style="font-size:12px;">📅 Εκτιμώμενος χρόνος επεξεργασίας: 10 εργάσιμες ημέρες</p>
+            <button class="btn" onclick="closeModal()">Κλείσιμο</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE ====================
+        let currentPage = 'home';
+        let submittedBenefits = [];
+        let chatMessages = [
+            { sender: 'bot', text: 'Γεια σας! Είμαι ο ψηφιακός βοηθός του ProactiveGov. Πώς μπορώ να σας βοηθήσω σήμερα;' }
+        ];
+        
+        // Παροχές που δικαιούται η Μαρία
+        const availableBenefits = {
+            kea: { name: "Ελάχιστο Εγγυημένο Εισόδημα (ΚΕΑ)", detail: "€200/μήνα + €50 ανά παιδί. Προϋπόθεση: εισόδημα < €5.400/έτος", deadline: "30/04/2026", estimatedDays: 10 },
+            stegasi: { name: "Επίδομα Στέγασης", detail: "Έως €210/μήνα για ενοίκιο. Προϋπόθεση: δηλωμένη μίσθωση", deadline: "31/05/2026", estimatedDays: 15 },
+            a21: { name: "Επίδομα Παιδιού (Α21)", detail: "€70/μήνα ανά παιδί. Προϋπόθεση: φορολογική δήλωση", deadline: "15/04/2026", estimatedDays: 20 },
+            thermansi: { name: "Επίδομα Θέρμανσης", detail: "€300-€500 ανάλογα με την περιοχή", deadline: "30/12/2026", estimatedDays: 25 }
+        };
+        
+        let activeNotifications = [
+            { id: 1, title: "🎯 Νέο δικαίωμα!", desc: "Δικαιούστε Ελάχιστο Εγγυημένο Εισόδημα (ΚΕΑ). Προθεσμία: 30 Απριλίου 2026", type: "urgent", benefitId: "kea", estimatedTime: "10 εργάσιμες ημέρες" },
+            { id: 2, title: "🏠 Επίδομα Στέγασης", desc: "Δεν έχετε υποβάλει αίτηση. Δικαιούστε έως 210€/μήνα.", type: "normal", benefitId: "stegasi", estimatedTime: "15 εργάσιμες ημέρες" },
+            { id: 3, title: "👶 Επίδομα Παιδιού (Α21)", desc: "Η προθεσμία λήγει σε 15 ημέρες. Κάντε αίτηση τώρα.", type: "urgent", benefitId: "a21", estimatedTime: "20 εργάσιμες ημέρες" }
+        ];
+        
+        // Στοιχεία ΚΕΠ για χάρτη
+        const kepLocations = [
+            { name: "ΚΕΠ Αθηνών - Κέντρο", address: "Πατησίων 42, Αθήνα", distance: "1.2 χλμ" },
+            { name: "ΚΕΠ Αθηνών - Ακαδημίας", address: "Ακαδημίας 75, Αθήνα", distance: "0.8 χλμ" },
+            { name: "ΚΕΠ Κυψέλης", address: "Κυψέλης 45, Αθήνα", distance: "2.1 χλμ" }
+        ];
+        
+        // ==================== HELPER FUNCTIONS ====================
+        function goToPage(page) {
+            currentPage = page;
+            render();
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        function showModal() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+        
+        function submitApplication(benefitId, benefitName) {
+            if (!submittedBenefits.includes(benefitId)) {
+                submittedBenefits.push(benefitId);
+                activeNotifications = activeNotifications.filter(n => n.benefitId !== benefitId);
+                render();
+                showModal();
+                setTimeout(() => {
+                    alert(`📱 Ειδοποίηση: Η αίτησή σας για "${benefitName}" υποβλήθηκε επιτυχώς!`);
+                }, 500);
+            } else {
+                alert("Η αίτηση έχει ήδη υποβληθεί.");
+            }
+        }
+        
+        function goToBenefitAndApply(benefitId) {
+            goToPage('benefits');
+            setTimeout(() => {
+                const btn = document.querySelector(`.benefit-item button`);
+                if (btn && !submittedBenefits.includes(benefitId)) {
+                    btn.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+        
+        // Φωνητική υποστήριξη
+        let recognition = null;
+        let isListening = false;
+        
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'el-GR';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    const chatInput = document.getElementById('chatInput');
+                    if (chatInput) {
+                        chatInput.value = transcript;
+                    }
+                    setIsListening(false);
+                };
+                
+                recognition.onerror = function() {
+                    setIsListening(false);
+                    alert("Δεν ήταν δυνατή η αναγνώριση φωνής. Παρακαλώ δοκιμάστε ξανά.");
+                };
+                
+                recognition.onend = function() {
+                    setIsListening(false);
+                };
+            } else {
+                alert("Η φωνητική αναγνώριση δεν υποστηρίζεται στον browser σας.");
+            }
+        }
+        
+        function setIsListening(status) {
+            isListening = status;
+            const micBtn = document.getElementById('micBtn');
+            if (micBtn) {
+                if (isListening) {
+                    micBtn.classList.add('listening');
+                    micBtn.textContent = '🎙️ Ακρόαση...';
+                } else {
+                    micBtn.classList.remove('listening');
+                    micBtn.textContent = '🎤 Φωνητική ερώτηση';
+                }
+            }
+        }
+        
+        function startVoiceInput() {
+            if (!recognition) {
+                initSpeechRecognition();
+            }
+            if (recognition && !isListening) {
+                setIsListening(true);
+                recognition.start();
+            } else if (recognition && isListening) {
+                recognition.stop();
+            }
+        }
+        
+        // Chatbot responses
+        function getBotResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+            if (msg.includes('επίδομα') || msg.includes('παροχή') || msg.includes('δικαιούμαι')) {
+                return "Μπορείτε να δείτε όλα τα επιδόματα που δικαιούστε στην καρτέλα 'Δικαιώματα'. Βάσει του προφίλ σας, δικαιούστε Ελάχιστο Εγγυημένο Εισόδημα, Επίδομα Στέγασης και Επίδομα Παιδιού.";
+            } else if (msg.includes('προθεσμία') || msg.includes('προθεσμί')) {
+                return "Η προθεσμία για το Επίδομα Παιδιού (Α21) λήγει σε 15 ημέρες. Σας συνιστούμε να υποβάλετε αίτηση το συντομότερο δυνατό.";
+            } else if (msg.includes('κωδικό') || msg.includes('taxisnet') || msg.includes('σύνδεση')) {
+                return "Για την είσοδο στην εφαρμογή χρησιμοποιείτε τους κωδικούς Taxisnet. Εάν τους έχετε ξεχάσει, μπορείτε να τους ανακτήσετε μέσω της πλατφόρμας gov.gr ή να επισκεφθείτε ένα ΚΕΠ για βοήθεια.";
+            } else if (msg.includes('τηλέφωνο') || msg.includes('sms') || msg.includes('ειδοποίηση')) {
+                return "Λαμβάνετε ειδοποιήσεις μέσω SMS και push notifications. Μπορείτε να διαχειριστείτε τις προτιμήσεις σας στην καρτέλα 'Προφίλ'.";
+            } else if (msg.includes('ΚΕΠ') || msg.includes('υποστήριξη') || msg.includes('βοήθεια')) {
+                return "Μπορείτε να επισκεφθείτε ένα ΚΕΠ για φυσική υποστήριξη. Στην καρτέλα 'Υποστήριξη' θα βρείτε χάρτη με τα πλησιέστερα ΚΕΠ και στοιχεία επικοινωνίας.";
+            } else {
+                return "Σας ευχαριστώ για την ερώτηση. Μπορείτε να με ρωτήσετε για επιδόματα, προθεσμίες, κωδικούς Taxisnet ή ΚΕΠ υποστήριξης. Εναλλακτικά, μπορείτε να καλέσετε την τηλεφωνική γραμμή υποστήριξης: 1110.";
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            if (!input) return;
+            const message = input.value.trim();
+            if (message === '') return;
+            
+            chatMessages.push({ sender: 'user', text: message });
+            const botResponse = getBotResponse(message);
+            chatMessages.push({ sender: 'bot', text: botResponse });
+            
+            input.value = '';
+            renderChat();
+        }
+        
+        function renderChat() {
+            const chatContainer = document.getElementById('chatMessages');
+            if (!chatContainer) return;
+            
+            let html = '';
+            chatMessages.forEach(msg => {
+                html += `<div class="chat-message ${msg.sender === 'user' ? 'chat-user' : 'chat-bot'}">
+                            ${msg.text}
+                         </div>`;
+            });
+            chatContainer.innerHTML = html;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        // Προσβασιμότητα
+        function toggleLargeText() {
+            document.body.classList.toggle('large-text');
+        }
+        
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+        
+        function toggleConsent() {
+            const checkbox = document.getElementById('optInConsent');
+            const btn = document.getElementById('consentBtn');
+            if (checkbox) {
+                checkbox.checked = !checkbox.checked;
+                if (!checkbox.checked) {
+                    if (btn) btn.textContent = 'Επαναφορά συγκατάθεσης';
+                    alert("⚠️ Ανακλήσατε τη συγκατάθεση. Δεν θα λαμβάνετε πλέον προληπτικές ειδοποιήσεις.");
+                } else {
+                    if (btn) btn.textContent = 'Ανάκληση συγκατάθεσης';
+                    alert("✅ Η συγκατάθεση επαναφέρθηκε. Θα συνεχίσετε να λαμβάνετε ειδοποιήσεις για δικαιώματα.");
+                }
+            }
+        }
+        
+        // ==================== RENDER FUNCTIONS ====================
+        function renderHome() {
+            const container = document.getElementById('appContent');
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <div class="notification-banner" id="welcomeBanner">
+                        <span>📱</span>
+                        <span style="flex:1"><strong>Καλώς ήρθες, Μαρία!</strong><br>Έχεις 3 νέες παροχές που δεν έχεις αιτηθεί.</span>
+                        <button class="close-banner" onclick="document.getElementById('welcomeBanner').style.display='none'">✕</button>
+                    </div>
+                </div>
+                <h3 style="margin-bottom: 12px;">🔔 Ειδοποιήσεις</h3>
+            `;
+            
+            activeNotifications.forEach(notif => {
+                const urgentClass = notif.type === 'urgent' ? 'urgent' : '';
+                html += `
+                    <div class="notification-card ${urgentClass}" onclick="goToBenefitAndApply('${notif.benefitId}')">
+                        <div class="notification-title">${notif.title}</div>
+                        <div class="notification-desc">${notif.desc}</div>
+                        <div class="estimated-time">⏱️ Εκτιμώμενος χρόνος επεξεργασίας: ${notif.estimatedTime}</div>
+                        <span class="badge ${notif.type === 'urgent' ? 'badge-green' : ''}">${notif.type === 'urgent' ? 'Επείγον' : 'Νέο'}</span>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="system-message">
+                    <strong>✨ Οδηγός 3 βημάτων</strong><br>
+                    1️⃣ Δες τι δικαιούσαι<br>
+                    2️⃣ Επιβεβαίωσε τα στοιχεία σου<br>
+                    3️⃣ Υπέβαλε αίτηση με ένα κλικ
+                </div>
+                <button class="btn btn-outline" onclick="goToPage('benefits')">👉 Δες όλα τα δικαιώματά σου</button>
+            `;
+            container.innerHTML = html;
+        }
+        
+        function renderBenefits() {
+            const container = document.getElementById('appContent');
+            let html = `<h3 style="margin-bottom: 16px;">📋 Τα δικαιώματά μου</h3>`;
+            html += `<p class="text-muted" style="margin-bottom: 16px;">Βάσει του προφίλ σας, δικαιούστε τις παρακάτω παροχές:</p>`;
+            html += `<div class="benefits-list">`;
+            
+            for (const [id, benefit] of Object.entries(availableBenefits)) {
+                const isSubmitted = submittedBenefits.includes(id);
+                html += `
+                    <div class="benefit-item">
+                        <div class="benefit-name">${benefit.name}</div>
+                        <div class="benefit-detail">${benefit.detail}<br>📅 Προθεσμία: ${benefit.deadline}<br>⏱️ Εκτιμώμενη επεξεργασία: ${benefit.estimatedDays} εργάσιμες ημέρες</div>
+                        ${!isSubmitted ? 
+                            `<button class="btn" onclick="submitApplication('${id}', '${benefit.name}')">📝 Υποβολή αίτησης</button>` : 
+                            `<button class="btn btn-outline" disabled style="opacity:0.6;">✅ Αίτηση υποβλήθηκε</button>`
+                        }
+                    </div>
+                `;
+            }
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+        
+        function renderTracking() {
+            const container = document.getElementById('appContent');
+            let html = `<h3 style="margin-bottom: 16px;">📊 Παρακολούθηση αιτήσεων</h3>`;
+            
+            if (submittedBenefits.length === 0) {
+                html += `<div class="system-message">Δεν έχετε υποβάλει ακόμη καμία αίτηση. Μεταβείτε στην ενότητα "Δικαιώματα" για να ξεκινήσετε.</div>`;
+            } else {
+                html += `<div class="tracking-steps">
+                            <div class="step active"><div class="step-icon">📄</div>Υποβολή</div>
+                            <div class="step"><div class="step-icon">⚙️</div>Επεξεργασία</div>
+                            <div class="step"><div class="step-icon">✅</div>Έγκριση</div>
+                            <div class="step"><div class="step-icon">💰</div>Κατάθεση</div>
+                        </div>`;
+                
+                submittedBenefits.forEach(id => {
+                    const benefit = availableBenefits[id];
+                    html += `
+                        <div class="notification-card">
+                            <div class="notification-title">${benefit.name}</div>
+                            <div class="notification-desc">📌 Κατάσταση: Σε επεξεργασία<br>🕒 Εκτιμώμενος χρόνος: ${benefit.estimatedDays} εργάσιμες ημέρες</div>
+                            <span class="badge">Ενημερώθηκε: σήμερα</span>
+                        </div>
+                    `;
+                });
+                html += `<div class="system-message">📱 Θα λαμβάνετε ειδοποιήσεις για την πορεία της αίτησής σας μέσω SMS και push notifications.</div>`;
+            }
+            container.innerHTML = html;
+        }
+        
+        function renderSupport() {
+            const container = document.getElementById('appContent');
+            let html = `
+                <h3 style="margin-bottom: 16px;">🗺️ Υποστήριξη & ΚΕΠ</h3>
+                <div class="system-message" style="background:#e6f7ff;">
+                    <strong>📞 Τηλεφωνική υποστήριξη</strong><br>
+                    Για ηλικιωμένους πολίτες και όσους χρειάζονται βοήθεια:<br>
+                    📞 <strong>1110</strong> (Δευτέρα-Παρασκευή, 8:00-18:00)
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ Χάρτης ΚΕΠ<br>
+                        <span style="font-size:12px;">ΚΕΠ Αθηνών - Πατησίων 42 (1.2 χλμ)</span>
+                        <span style="font-size:12px;">ΚΕΠ Αθηνών - Ακαδημίας 75 (0.8 χλμ)</span>
+                        <span style="font-size:12px;">ΚΕΠ Κυψέλης - Κυψέλης 45 (2.1 χλμ)</span>
+                    </div>
+                </div>
+                
+                <div class="benefits-list">
+                    <h4 style="margin-bottom: 8px;">📍 Πλησιέστερα ΚΕΠ</h4>
+            `;
+            
+            kepLocations.forEach(kep => {
+                html += `
+                    <div class="benefit-item">
+                        <div class="benefit-name">${kep.name}</div>
+                        <div class="benefit-detail">${kep.address}<br>📍 Απόσταση: ${kep.distance}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+                
+                <div class="system-message">
+                    <strong>💬 Ψηφιακός βοηθός (Chatbot)</strong><br>
+                    Ρωτήστε με για επιδόματα, προθεσμίες, κωδικούς Taxisnet ή ΚΕΠ.
+                </div>
+                
+                <div class="chat-container" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Γράψτε την ερώτησή σας...">
+                    <button class="btn" style="width: auto; padding: 10px 16px;" onclick="sendChatMessage()">📨</button>
+                </div>
+                <button class="btn btn-microphone" id="micBtn" onclick="startVoiceInput()">🎤 Φωνητική ερώτηση</button>
+            `;
+            container.innerHTML = html;
+            renderChat();
+        }
+        
+        function renderProfile() {
+            const container = document.getElementById('appContent');
+            container.innerHTML = `
+                <h3 style="margin-bottom: 16px;">👤 Το προφίλ μου</h3>
+                <div class="benefit-item">
+                    <div class="benefit-name">Μαρία Παπαδοπούλου</div>
+                    <div class="benefit-detail">ΑΦΜ: 123456789<br>Οικογενειακή κατάσταση: Διαζευγμένη<br>Τέκνα: 2 ανήλικα<br>Εισόδημα: €8.500/έτος<br>📱 Κινητό: 69XXXXXXXX (για SMS)</div>
+                </div>
+                
+                <div class="optin-section">
+                    <div class="optin-title">🔒 Διαχείριση απορρήτου & συγκατάθεσης</div>
+                    <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <input type="checkbox" id="optInConsent" checked> 
+                        <span>✅ Συγκατάθεση για αυτόματη ενημέρωση δικαιωμάτων (opt-in)</span>
+                    </label>
+                    <p class="text-muted" style="font-size:12px;">Με την επιλογή αυτή, επιτρέπετε στο σύστημα να αναλύει αυτόματα τα δεδομένα σας από κρατικά μητρώα (ΟΠΕΚΑ, ΔΥΠΑ, ΑΑΔΕ) και να σας ενημερώνει για νέα δικαιώματα. Μπορείτε να ανακαλέσετε οποτεδήποτε.</p>
+                    <button class="btn btn-outline" onclick="toggleConsent()" id="consentBtn">Ανάκληση συγκατάθεσης</button>
+                </div>
+                
+                <div class="optin-section" style="background:#fef9e6;">
+                    <div class="optin-title">♿ Ρυθμίσεις προσβασιμότητας</div>
+                    <div class="accessibility-bar">
+                        <button class="accessibility-btn" onclick="toggleLargeText()">🔍 Μεγάλη γραμματοσειρά</button>
+                        <button class="accessibility-btn" onclick="toggleHighContrast()">🎨 Υψηλή αντίθεση</button>
+                    </div>
+                    <p class="text-muted" style="font-size:12px; margin-top:8px;">Για χρήστες με προβλήματα όρασης ή δυσκολία ανάγνωσης.</p>
+                </div>
+                
+                <div class="system-message" style="margin-top: 16px;">
+                    <strong>ℹ️ Πληροφορίες</strong><br>
+                    Για οποιαδήποτε απορία, μπορείτε να επικοινωνήσετε με την τηλεφωνική γραμμή υποστήριξης: <strong>1110</strong>
+                </div>
+            `;
+        }
+        
+        function render() {
+            if (currentPage === 'home') renderHome();
+            else if (currentPage === 'benefits') renderBenefits();
+            else if (currentPage === 'tracking') renderTracking();
+            else if (currentPage === 'support') renderSupport();
+            else if (currentPage === 'profile') renderProfile();
+            
+            // Highlight active nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.dataset.page === currentPage) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+        
+        // ==================== INITIALIZATION ====================
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                goToPage(item.dataset.page);
+            });
+        });
+        
+        // Προσθήκη event listener για Enter στο chat
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('chatInput') && document.activeElement === document.getElementById('chatInput')) {
+                sendChatMessage();
+            }
+        });
+        
+        initSpeechRecognition();
+        render();
+    </script>
+</body>
+</html>
